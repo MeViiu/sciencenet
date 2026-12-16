@@ -1,0 +1,14 @@
+Summary,Issue Type,Priority,Epic Link,Description
+Szkielet projektu (repo, struktura),Task,High,Setup,Git + backend/ + frontend/
+Backend FastAPI + SQLAlchemy,Story,High,Backend,Model photos i search_log
+Klient API NASA,Story,High,Backend,images-api.nasa.gov bez klucza
+Wyszukiwanie DB-first,Story,High,Backend,Najpierw baza; dopiero brak wyników → NASA + zapis
+Endpoint strumieniowy NDJSON,Story,High,Backend,Zdjęcia wysyłane pojedynczo asynchronicznie
+CRUD /api/photos,Story,High,Backend,POST GET PUT DELETE + paginacja
+Frontend Next.js SPA,Story,High,Frontend,Jedna strona; widoki bez przeładowania
+Czytnik strumienia w UI,Story,High,Frontend,fetch + ReadableStream; karty pojawiają się pojedynczo
+Lazy loading obrazów,Story,Medium,Frontend,IntersectionObserver + loading=lazy
+Lazy loading komponentów,Story,Low,Frontend,next/dynamic dla modali
+Formularz dodaj/edytuj/usuń,Story,High,Frontend,Pełny CRUD w UI
+Testy backendu,Task,Medium,QA,pytest: cache DB-first i CRUD
+Diagramy (draw.io) i BPMN (Bizagi),Task,Low,Docs,docs/

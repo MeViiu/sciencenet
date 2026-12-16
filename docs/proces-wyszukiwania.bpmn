@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="defs" targetNamespace="http://sciencenet">
+  <process id="search" name="Wyszukiwanie ScienceNet" isExecutable="false">
+    <startEvent id="s" name="Użytkownik wpisuje frazę"/>
+    <task id="t1" name="Przeszukaj bazę danych"/>
+    <exclusiveGateway id="g1" name="Są wyniki?"/>
+    <task id="t2" name="Odpytaj API NASA"/>
+    <task id="t3" name="Zapisz wyniki i zapytanie w bazie"/>
+    <task id="t4" name="Strumieniuj zdjęcia pojedynczo (NDJSON)"/>
+    <task id="t5" name="Lazy loading obrazów w UI"/>
+    <endEvent id="e" name="Wyniki wyświetlone"/>
+    <sequenceFlow id="f1" sourceRef="s" targetRef="t1"/>
+    <sequenceFlow id="f2" sourceRef="t1" targetRef="g1"/>
+    <sequenceFlow id="f3" name="nie" sourceRef="g1" targetRef="t2"/>
+    <sequenceFlow id="f4" sourceRef="t2" targetRef="t3"/>
+    <sequenceFlow id="f5" sourceRef="t3" targetRef="t4"/>
+    <sequenceFlow id="f6" name="tak" sourceRef="g1" targetRef="t4"/>
+    <sequenceFlow id="f7" sourceRef="t4" targetRef="t5"/>
+    <sequenceFlow id="f8" sourceRef="t5" targetRef="e"/>
+  </process>
+  <bpmndi:BPMNDiagram id="d"><bpmndi:BPMNPlane id="p" bpmnElement="search">
+    <bpmndi:BPMNShape id="s_" bpmnElement="s"><dc:Bounds x="40" y="120" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="t1_" bpmnElement="t1"><dc:Bounds x="120" y="98" width="110" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="g1_" bpmnElement="g1" isMarkerVisible="true"><dc:Bounds x="275" y="113" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="t2_" bpmnElement="t2"><dc:Bounds x="250" y="230" width="110" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="t3_" bpmnElement="t3"><dc:Bounds x="400" y="230" width="110" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="t4_" bpmnElement="t4"><dc:Bounds x="400" y="98" width="110" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="t5_" bpmnElement="t5"><dc:Bounds x="550" y="98" width="110" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="e_" bpmnElement="e"><dc:Bounds x="710" y="120" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="f1_" bpmnElement="f1"><di:waypoint x="76" y="138"/><di:waypoint x="120" y="138"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="f2_" bpmnElement="f2"><di:waypoint x="230" y="138"/><di:waypoint x="275" y="138"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="f3_" bpmnElement="f3"><di:waypoint x="300" y="163"/><di:waypoint x="300" y="230"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="f4_" bpmnElement="f4"><di:waypoint x="360" y="270"/><di:waypoint x="400" y="270"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="f5_" bpmnElement="f5"><di:waypoint x="455" y="230"/><di:waypoint x="455" y="178"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="f6_" bpmnElement="f6"><di:waypoint x="325" y="138"/><di:waypoint x="400" y="138"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="f7_" bpmnElement="f7"><di:waypoint x="510" y="138"/><di:waypoint x="550" y="138"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="f8_" bpmnElement="f8"><di:waypoint x="660" y="138"/><di:waypoint x="710" y="138"/></bpmndi:BPMNEdge>
+  </bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
+</definitions>
