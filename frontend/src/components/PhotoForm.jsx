@@ -1,23 +1,18 @@
-"use client";
 import { useState } from "react";
-import type { Photo, PhotoInput } from "@/lib/api";
 
-export default function PhotoForm({ initial, onSave, onCancel }: {
-  initial?: Photo; onSave: (v: PhotoInput) => Promise<void>; onCancel: () => void;
-}) {
-  const [v, setV] = useState<PhotoInput>({
+export default function PhotoForm({ initial, onSave, onCancel }) {
+  const [v, setV] = useState({
     title: initial?.title ?? "", description: initial?.description ?? "", keywords: initial?.keywords ?? "",
     image_url: initial?.image_url ?? "", thumb_url: initial?.thumb_url ?? "",
   });
   const [err, setErr] = useState("");
-  const set = (k: keyof PhotoInput) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-    setV({ ...v, [k]: e.target.value });
+  const set = (k) => (e) => setV({ ...v, [k]: e.target.value });
 
   return (
     <div className="overlay" onClick={onCancel}>
-      <form className="modal" onClick={e => e.stopPropagation()} onSubmit={async e => {
+      <form className="modal" onClick={(e) => e.stopPropagation()} onSubmit={async (e) => {
         e.preventDefault();
-        try { await onSave({ ...v, thumb_url: v.thumb_url || v.image_url }); } catch (x) { setErr((x as Error).message); }
+        try { await onSave({ ...v, thumb_url: v.thumb_url || v.image_url }); } catch (x) { setErr(x.message); }
       }}>
         <h2>{initial ? "Edytuj wpis" : "Nowy wpis"}</h2>
         <label>Tytuł<input required value={v.title} onChange={set("title")} /></label>
