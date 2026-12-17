@@ -111,33 +111,32 @@ export default function Home() {
       <div className="aurora" aria-hidden />
       <main>
         <header>
-          <h1 className="logo" onClick={() => setView("search")}><span className="planet">🪐</span> Science<b>Net</b></h1>
+          <h1 className="logo" onClick={() => setView("search")}>🪐 Science<b>Net</b></h1>
+          {view === "search" ? (
+            <form className="search" onSubmit={e => { e.preventDefault(); if (q.trim()) search(q.trim()); }}>
+              <input ref={input} value={q} onChange={e => setQ(e.target.value)} placeholder="Szukaj w NASA: mars, nebula, apollo 11…   ( / )" autoFocus />
+              <button type="submit" disabled={loading}>{loading ? "Szukam…" : "Szukaj"}</button>
+              <button type="button" className="ghost" onClick={surprise} disabled={loading} title="Losowy temat">🎲</button>
+            </form>
+          ) : <div className="search-spacer" />}
           <nav>
-            <button className={view === "search" ? "active" : ""} onClick={() => setView("search")}>🔍 Szukaj</button>
-            <button className={view === "library" ? "active" : ""} onClick={() => setView("library")}>📚 Moja biblioteka</button>
+            <button className={view === "search" ? "active" : ""} onClick={() => setView("search")}>Szukaj</button>
+            <button className={view === "library" ? "active" : ""} onClick={() => setView("library")}>Biblioteka</button>
             <button className="primary" onClick={() => setEditing("new")}>＋ Dodaj</button>
           </nav>
         </header>
 
-        {showHero && (
-          <section className="hero">
-            <h2>Odkryj <span className="grad">wszechświat</span></h2>
-            <p>Miliony zdjęć NASA w jednym miejscu. Pierwsze zapytanie leci do NASA, kolejne błyskawicznie z bazy.</p>
-          </section>
+        {view === "search" && (
+          <div className="topics">
+            {TOPICS.map(([e, t]) => <button key={t} className="topic" onClick={() => search(t)}>{e} {t}</button>)}
+          </div>
         )}
 
-        {view === "search" && (
-          <>
-            <form className="search" onSubmit={e => { e.preventDefault(); if (q.trim()) search(q.trim()); }}>
-              <span className="ico">🔭</span>
-              <input ref={input} value={q} onChange={e => setQ(e.target.value)} placeholder="Szukaj: mars, nebula, apollo 11…  (naciśnij / )" autoFocus />
-              <button type="submit" disabled={loading}>{loading ? "Szukam…" : "Szukaj"}</button>
-              <button type="button" className="ghost" onClick={surprise} disabled={loading} title="Losowy temat">🎲 Zaskocz mnie</button>
-            </form>
-            <div className="topics">
-              {TOPICS.map(([e, t]) => <button key={t} className="topic" onClick={() => search(t)}>{e} {t}</button>)}
-            </div>
-          </>
+        {showHero && (
+          <section className="hero">
+            <h2>Odkryj wszechświat</h2>
+            <p>Zdjęcia NASA w jednym miejscu. Pierwsze zapytanie leci do NASA, kolejne z bazy.</p>
+          </section>
         )}
 
         {view === "library" && <h2 className="section">📚 Moja biblioteka</h2>}
