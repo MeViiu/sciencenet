@@ -128,7 +128,12 @@ export default function Home() {
 
         {view === "search" && (
           <div className="topics">
-            {TOPICS.map(([e, t]) => <button key={t} className="topic" onClick={() => search(t)}>{e} {t}</button>)}
+            {TOPICS.map(([e, t], i) => (
+              <button key={t} className={`topic${lastQ === t ? " on" : ""}`} style={{ animationDelay: `${i * 45}ms` }}
+                aria-pressed={lastQ === t} onClick={() => search(t)}>
+                <span className="em">{e}</span>{t}
+              </button>
+            ))}
           </div>
         )}
 

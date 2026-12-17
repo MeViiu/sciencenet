@@ -4,11 +4,6 @@
 html { scroll-behavior:smooth; }
 body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,"Segoe UI",sans-serif; min-height:100vh; }
 .starfield { position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
-.aurora { position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.9;
-  background: radial-gradient(60% 50% at 15% 10%, rgba(107,140,255,.22), transparent 60%),
-              radial-gradient(50% 45% at 85% 20%, rgba(176,107,255,.2), transparent 60%),
-              radial-gradient(60% 50% at 50% 100%, rgba(0,200,200,.12), transparent 60%);
-  opacity:.6; }
 main { position:relative; z-index:1; max-width:1240px; margin:0 auto; padding:0 24px 40px; }
 header { display:flex; align-items:center; gap:16px; padding:10px 16px; margin:0 -24px;
   background:rgba(8,11,24,.85); border-bottom:1px solid var(--line); backdrop-filter:blur(14px); position:sticky; top:0; z-index:5; }
@@ -33,10 +28,6 @@ button.danger { background:var(--danger); } button.ghost { background:transparen
 .search:focus-within { border-color:var(--accent); box-shadow:0 0 0 3px rgba(107,140,255,.18); }
 .search input { flex:1; min-width:0; background:transparent; border:0; outline:0; color:var(--text); font-size:15px; padding:6px 10px; }
 .search button { padding:7px 14px; } .search-spacer { flex:1; }
-.topics { display:flex; gap:8px; overflow-x:auto; padding:12px 0 4px; scrollbar-width:none; }
-.topics::-webkit-scrollbar { display:none; }
-.topic { flex:none; background:rgba(107,140,255,.08); border:1px solid var(--line); color:var(--text); padding:5px 13px; border-radius:99px; font-size:13px; white-space:nowrap; }
-.topic:hover:not(:disabled) { background:rgba(107,140,255,.28); }
 .section { margin:28px 0 0; }
 
 .status { min-height:30px; margin-top:14px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; color:var(--muted); }
@@ -93,3 +84,46 @@ footer { text-align:center; color:var(--muted); font-size:12px; margin-top:48px;
 @keyframes drift { to { transform:translate3d(-2%,2%,0) scale(1.06); } }
 @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
 @media (max-width:760px) { header { flex-wrap:wrap; } .search { order:3; flex-basis:100%; max-width:none; } nav { margin-left:auto; } .nav-arrow { display:none; } }
+
+/* ---------- tło: spokojna mgławica + Droga Mleczna ---------- */
+body { background:radial-gradient(120% 80% at 50% 0%, #0d1330 0%, #070a1a 45%, #03050c 100%) fixed; }
+.aurora { position:fixed; inset:-10%; z-index:0; pointer-events:none; overflow:hidden; }
+.aurora::before, .aurora::after { content:""; position:absolute; inset:0; }
+.aurora::before { /* rozmyte obłoki, bardzo powolny dryf */
+  background:radial-gradient(38% 32% at 18% 22%, rgba(88,120,255,.20), transparent 70%),
+             radial-gradient(34% 30% at 82% 18%, rgba(176,107,255,.17), transparent 70%),
+             radial-gradient(42% 30% at 60% 92%, rgba(0,190,190,.11), transparent 70%);
+  animation:cloud 60s ease-in-out infinite alternate; }
+.aurora::after { /* ukośna smuga Drogi Mlecznej + winieta */
+  background:linear-gradient(115deg, transparent 32%, rgba(150,170,255,.055) 46%, rgba(220,200,255,.07) 50%, rgba(150,170,255,.055) 54%, transparent 68%),
+             radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(0,0,0,.55) 100%);
+  filter:blur(6px); }
+@keyframes cloud { from { transform:translate3d(-2%,-1%,0) scale(1); } to { transform:translate3d(2%,2%,0) scale(1.08); } }
+
+/* ---------- chipy tematów ---------- */
+.topics { display:flex; gap:10px; overflow-x:auto; padding:14px 4px 10px; scrollbar-width:none; mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent); }
+.topics::-webkit-scrollbar { display:none; }
+.topic { position:relative; flex:none; display:inline-flex; align-items:center; gap:7px; padding:7px 15px 7px 11px; border-radius:99px; font-size:13px; font-weight:500;
+  color:#cdd6f6; white-space:nowrap; background:rgba(255,255,255,.045); border:1px solid rgba(140,160,255,.2); backdrop-filter:blur(8px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06); animation:chipIn .5s cubic-bezier(.2,.8,.2,1) both;
+  transition:transform .2s cubic-bezier(.2,.8,.2,1), background .25s, border-color .25s, box-shadow .25s, color .2s; }
+.topic .em { display:inline-grid; place-items:center; width:22px; height:22px; border-radius:50%; background:rgba(255,255,255,.07); font-size:13px; transition:transform .35s cubic-bezier(.3,1.6,.5,1); }
+.topic:hover:not(:disabled) { transform:translateY(-3px); color:#fff; background:rgba(107,140,255,.16); border-color:rgba(130,160,255,.6); box-shadow:0 8px 22px rgba(80,110,255,.28), inset 0 1px 0 rgba(255,255,255,.1); }
+.topic:hover .em { transform:scale(1.25) rotate(-12deg); }
+.topic:active:not(:disabled) { transform:translateY(-1px) scale(.97); }
+.topic.on { color:#fff; border-color:transparent; background:linear-gradient(#10173a,#10173a) padding-box, linear-gradient(120deg,#6b8cff,#b06bff,#38d6d6) border-box; box-shadow:0 0 0 1px transparent, 0 6px 20px rgba(120,110,255,.35); }
+.topic.on .em { background:rgba(120,140,255,.3); }
+@keyframes chipIn { from { opacity:0; transform:translateY(10px) scale(.9); } to { opacity:1; transform:none; } }
+
+/* ---------- drobne ożywienia ---------- */
+button:focus-visible, .card:focus-visible { outline:2px solid #9db4ff; outline-offset:2px; }
+.logo:hover { filter:drop-shadow(0 0 10px rgba(130,150,255,.6)); transition:filter .3s; }
+.search button:not(.ghost), nav button.primary { position:relative; overflow:hidden; }
+.search button:not(.ghost)::after, nav button.primary::after { content:""; position:absolute; top:0; left:-60%; width:40%; height:100%; background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent); transform:skewX(-20deg); transition:left .6s; }
+.search button:not(.ghost):hover::after, nav button.primary:hover::after { left:130%; }
+.search button.ghost:hover:not(:disabled) { transform:rotate(18deg) scale(1.1); }
+.progress i { background-size:200% 100%; animation:shine 1.2s linear infinite; background-image:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent)); }
+.badge { animation:pop .35s ease, glow 3s ease-in-out infinite .4s; }
+@keyframes glow { 50% { box-shadow:0 0 14px currentColor; } }
+.hero { animation:rise .6s ease both; }
+.grid { animation:fade .4s ease; }
