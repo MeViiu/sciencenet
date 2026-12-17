@@ -17,4 +17,4 @@ cd frontend; npm install; npm run dev                         # http://localhost
 Testy: `cd backend; .\.venv\Scripts\python -m pytest`
 
 ## Dokumentacja (`docs/`)
-`architektura.drawio` (architektura + ERD, draw.io) · `proces-wyszukiwania.bpmn` (import do Bizagi Modeler) · `backlog-jira.csv` (import do Jira/Asana) · `miro-warsztat.md`.
+`architektura.drawio` (architektura + ERD, draw.io) · `uml.md` / `uml.drawio` (diagramy UML: przypadki użycia, klas, sekwencji, komponentów) · `proces-wyszukiwania.bpmn` (import do Bizagi Modeler) · `backlog-jira.csv` (import do Jira/Asana) · `miro-warsztat.md`.
