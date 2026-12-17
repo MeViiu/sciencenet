@@ -4,7 +4,7 @@
       <root>
         <mxCell id="0"/><mxCell id="1" parent="0"/>
         <mxCell id="u" value="Użytkownik (przeglądarka)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1"><mxGeometry x="30" y="240" width="40" height="80" as="geometry"/></mxCell>
-        <mxCell id="fe" value="Frontend&#xa;React + Vite (SPA, JS)&#xa;lazy loading, streaming reader" style="rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="170" y="230" width="190" height="100" as="geometry"/></mxCell>
+        <mxCell id="fe" value="Frontend&#xa;Next.js (SPA)&#xa;lazy loading, streaming reader" style="rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="170" y="230" width="190" height="100" as="geometry"/></mxCell>
         <mxCell id="be" value="Backend&#xa;FastAPI&#xa;CRUD /api/photos&#xa;/api/search/stream (NDJSON)" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="460" y="230" width="200" height="100" as="geometry"/></mxCell>
         <mxCell id="db" value="SQLite / SQLAlchemy&#xa;photos, search_log" style="shape=cylinder3;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="780" y="120" width="140" height="100" as="geometry"/></mxCell>
         <mxCell id="nasa" value="NASA Image and Video Library API&#xa;images-api.nasa.gov (bez klucza)" style="rounded=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1"><mxGeometry x="760" y="340" width="190" height="90" as="geometry"/></mxCell>
